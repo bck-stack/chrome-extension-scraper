@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>DataHarvest</title>
+  <link rel="stylesheet" href="popup.css" />
+</head>
+<body>
+  <div class="header">
+    <span class="logo">⚡ DataHarvest</span>
+    <span class="version">v1.0</span>
+  </div>
+
+  <div class="tabs">
+    <button class="tab active" data-tab="extract" id="tab-extract">Extract</button>
+    <button class="tab" data-tab="results" id="tab-results">Results <span id="count-badge" class="badge hidden">0</span></button>
+    <button class="tab" data-tab="settings" id="tab-settings">Settings</button>
+  </div>
+
+  <!-- Extract Tab -->
+  <div id="tab-extract-content" class="tab-content active">
+    <div class="section">
+      <label class="label">CSS Selector</label>
+      <input type="text" id="selector-input" class="input" placeholder="e.g. .product-title, h2, td" />
+    </div>
+    <div class="section">
+      <label class="label">Extract</label>
+      <div class="radio-group">
+        <label><input type="radio" name="extract-type" value="text" checked id="radio-text" /> Text</label>
+        <label><input type="radio" name="extract-type" value="href" id="radio-href" /> Links (href)</label>
+        <label><input type="radio" name="extract-type" value="src" id="radio-src" /> Images (src)</label>
+      </div>
+    </div>
+    <button id="extract-btn" class="btn btn-primary">Extract from Page</button>
+    <div id="extract-status" class="status"></div>
+  </div>
+
+  <!-- Results Tab -->
+  <div id="tab-results-content" class="tab-content">
+    <div class="results-header">
+      <span id="results-count">0 items</span>
+      <div class="export-btns">
+        <button id="export-csv" class="btn btn-sm">CSV</button>
+        <button id="export-json" class="btn btn-sm">JSON</button>
+        <button id="clear-btn" class="btn btn-sm btn-danger">Clear</button>
+      </div>
+    </div>
+    <div id="results-list" class="results-list">
+      <div class="empty-state">No data yet. Extract from a page first.</div>
+    </div>
+  </div>
+
+  <!-- Settings Tab -->
+  <div id="tab-settings-content" class="tab-content">
+    <div class="section">
+      <label class="label">Delimiter (CSV)</label>
+      <select id="delimiter-select" class="input">
+        <option value=",">Comma (,)</option>
+        <option value=";">Semicolon (;)</option>
+        <option value="\t">Tab</option>
+      </select>
+    </div>
+    <div class="section">
+      <label class="label">Max items per extraction</label>
+      <input type="number" id="max-items" class="input" value="500" min="10" max="5000" />
+    </div>
+    <button id="save-settings" class="btn btn-primary">Save Settings</button>
+    <div id="settings-status" class="status"></div>
+  </div>
+
+  <script src="popup.js"></script>
+</body>
+</html>
