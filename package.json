@@ -1,0 +1,13 @@
+{
+  "name": "dataharvest-extension",
+  "private": true,
+  "version": "1.1.0",
+  "description": "Development tooling for the DataHarvest Chrome extension (the extension itself has no dependencies).",
+  "scripts": {
+    "test": "node --test \"test/**/*.test.js\"",
+    "zip": "node scripts/package.mjs"
+  },
+  "devDependencies": {
+    "jsdom": "^25.0.0"
+  }
+}

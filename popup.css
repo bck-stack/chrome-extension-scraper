@@ -151,3 +151,16 @@ body {
   color: #585b70;
   font-size: 12px;
 }
+
+.hidden { display: none !important; }
+.row { display: flex; gap: 6px; }
+.row .input { flex: 1; }
+textarea.input { resize: vertical; font-family: 'Consolas', monospace; line-height: 1.5; }
+select.input { cursor: pointer; }
+.attr-input { margin-top: 8px; }
+.radio-group { flex-wrap: wrap; gap: 10px 16px; }
+.checkbox label { display: flex; align-items: center; gap: 8px; cursor: pointer; color: #a6adc8; font-size: 12px; }
+.checkbox input { accent-color: #89b4fa; }
+.hint { color: #a6adc8; font-size: 12px; line-height: 1.5; margin-bottom: 14px; }
+.hint code { background: #313244; padding: 1px 4px; border-radius: 3px; }
+.export-btns { flex-wrap: wrap; justify-content: flex-end; }

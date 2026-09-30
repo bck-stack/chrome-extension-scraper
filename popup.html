@@ -9,31 +9,66 @@
 <body>
   <div class="header">
     <span class="logo">⚡ DataHarvest</span>
-    <span class="version">v1.0</span>
+    <span class="version" id="version"></span>
   </div>
 
-  <div class="tabs">
-    <button class="tab active" data-tab="extract" id="tab-extract">Extract</button>
-    <button class="tab" data-tab="results" id="tab-results">Results <span id="count-badge" class="badge hidden">0</span></button>
-    <button class="tab" data-tab="settings" id="tab-settings">Settings</button>
+  <div class="tabs" role="tablist">
+    <button class="tab active" data-tab="extract" id="tab-extract" role="tab">Extract</button>
+    <button class="tab" data-tab="results" id="tab-results" role="tab">Results <span id="count-badge" class="badge hidden">0</span></button>
+    <button class="tab" data-tab="settings" id="tab-settings" role="tab">Settings</button>
   </div>
 
   <!-- Extract Tab -->
   <div id="tab-extract-content" class="tab-content active">
     <div class="section">
-      <label class="label">CSS Selector</label>
-      <input type="text" id="selector-input" class="input" placeholder="e.g. .product-title, h2, td" />
+      <label class="label" for="mode-select">Mode</label>
+      <select id="mode-select" class="input">
+        <option value="single">Single field — one value per element</option>
+        <option value="rows">Rows — several fields per item (listings, tables)</option>
+        <option value="contacts">Contacts — emails &amp; phone numbers</option>
+      </select>
     </div>
-    <div class="section">
-      <label class="label">Extract</label>
-      <div class="radio-group">
-        <label><input type="radio" name="extract-type" value="text" checked id="radio-text" /> Text</label>
-        <label><input type="radio" name="extract-type" value="href" id="radio-href" /> Links (href)</label>
-        <label><input type="radio" name="extract-type" value="src" id="radio-src" /> Images (src)</label>
+
+    <div data-mode="single">
+      <div class="section">
+        <label class="label" for="selector-input">CSS Selector</label>
+        <div class="row">
+          <input type="text" id="selector-input" class="input" placeholder="e.g. .product-title, h2, td" spellcheck="false" />
+          <button id="highlight-btn" class="btn btn-sm" title="Highlight matches on the page">Preview</button>
+        </div>
+      </div>
+      <div class="section">
+        <label class="label">Extract</label>
+        <div class="radio-group">
+          <label><input type="radio" name="extract-type" value="text" checked /> Text</label>
+          <label><input type="radio" name="extract-type" value="href" /> Links</label>
+          <label><input type="radio" name="extract-type" value="src" /> Images</label>
+          <label><input type="radio" name="extract-type" value="attr" /> Attribute</label>
+        </div>
+        <input type="text" id="attr-input" class="input attr-input hidden" placeholder="attribute name, e.g. data-id" spellcheck="false" />
       </div>
     </div>
+
+    <div data-mode="rows" class="hidden">
+      <div class="section">
+        <label class="label" for="container-input">Item container</label>
+        <div class="row">
+          <input type="text" id="container-input" class="input" placeholder="e.g. .product-card, tr" spellcheck="false" />
+          <button id="highlight-rows-btn" class="btn btn-sm" title="Highlight matches on the page">Preview</button>
+        </div>
+      </div>
+      <div class="section">
+        <label class="label" for="fields-input">Fields (one per line — name: selector @attribute)</label>
+        <textarea id="fields-input" class="input" rows="5" spellcheck="false" placeholder="title: h2&#10;price: .price&#10;url: a @href&#10;image: img @src"></textarea>
+      </div>
+    </div>
+
+    <div data-mode="contacts" class="hidden">
+      <p class="hint">Finds email addresses and phone numbers in <code>mailto:</code>/<code>tel:</code> links and visible page text. Duplicates are removed.</p>
+    </div>
+
     <button id="extract-btn" class="btn btn-primary">Extract from Page</button>
-    <div id="extract-status" class="status"></div>
+    <div id="extract-status" class="status" role="status"></div>
   </div>
 
   <!-- Results Tab -->
@@ -43,32 +78,41 @@
       <div class="export-btns">
         <button id="export-csv" class="btn btn-sm">CSV</button>
         <button id="export-json" class="btn btn-sm">JSON</button>
+        <button id="copy-btn" class="btn btn-sm">Copy</button>
         <button id="clear-btn" class="btn btn-sm btn-danger">Clear</button>
       </div>
     </div>
     <div id="results-list" class="results-list">
       <div class="empty-state">No data yet. Extract from a page first.</div>
     </div>
+    <div id="results-status" class="status" role="status"></div>
   </div>
 
   <!-- Settings Tab -->
   <div id="tab-settings-content" class="tab-content">
     <div class="section">
-      <label class="label">Delimiter (CSV)</label>
+      <label class="label" for="delimiter-select">Delimiter (CSV)</label>
       <select id="delimiter-select" class="input">
         <option value=",">Comma (,)</option>
-        <option value=";">Semicolon (;)</option>
-        <option value="\t">Tab</option>
+        <option value=";">Semicolon (;) — Excel in TR/EU locales</option>
+        <option value="tab">Tab</option>
       </select>
     </div>
     <div class="section">
-      <label class="label">Max items per extraction</label>
+      <label class="label" for="max-items">Max items per extraction</label>
       <input type="number" id="max-items" class="input" value="500" min="10" max="5000" />
     </div>
+    <div class="section checkbox">
+      <label><input type="checkbox" id="dedupe" checked /> Remove duplicate rows</label>
+    </div>
+    <div class="section checkbox">
+      <label><input type="checkbox" id="add-source" checked /> Add page URL column</label>
+    </div>
     <button id="save-settings" class="btn btn-primary">Save Settings</button>
-    <div id="settings-status" class="status"></div>
+    <div id="settings-status" class="status" role="status"></div>
   </div>
 
+  <script src="exporters.js"></script>
   <script src="popup.js"></script>
 </body>
 </html>
